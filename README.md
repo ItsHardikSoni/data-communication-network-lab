@@ -1,10 +1,11 @@
 # 🌐 Data Communication and Networking Lab Programs
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Subject-Computer%20Networks-blue?style=for-the-badge" alt="Computer Networks"/>
-  <img src="https://img.shields.io/badge/Language-C-blue?style=for-the-badge&logo=c" alt="C Programming"/>
-  <img src="https://img.shields.io/badge/Simulation-NS--2-green?style=for-the-badge" alt="NS-2"/>
-  <img src="https://img.shields.io/badge/Level-Beginner%20Friendly-orange?style=for-the-badge" alt="Beginner Friendly"/>
+  <img src="https://img.shields.io/badge/Subject-Computer%20Networks-blue?style=flat" alt="Computer Networks"/>
+  <img src="https://img.shields.io/badge/Language-C-blue?style=flat&logo=c" alt="C Programming"/>
+  <img src="https://img.shields.io/badge/Simulation-NS--2-green?style=flat" alt="NS-2"/>
+  <img src="https://img.shields.io/badge/Level-Beginner%20Friendly-orange?style=flat" alt="Beginner Friendly"/>
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat" alt="MIT License"/>
 </p>
 
 <p align="center">
@@ -41,12 +42,14 @@ Whether you are preparing for your university practical examinations, completing
 ## 📚 Table of Contents
 
 - [Programs Included](#-programs-included)
+- [Repository Structure](#-repository-structure)
 - [Technologies Used](#-technologies-used)
 - [Getting Started](#-getting-started)
 - [Program Details](#-program-details-and-execution)
 - [Important Notes](#-important-notes)
 - [Troubleshooting](#-troubleshooting)
 - [Contributing](#-contributing)
+- [License](#-license)
 - [Support](#-support)
 
 ---
@@ -55,20 +58,49 @@ Whether you are preparing for your university practical examinations, completing
 
 This repository currently contains **12 practical programs** covering different areas of computer networking.
 
-| # | Program | Description | Technology |
-|---|---|---|---|
-| 01 | CRC | Cyclic Redundancy Check | C |
-| 02 | Hamming Code | Error Detection and Correction | C |
-| 03 | Frame Sorting | Frame Sorting by Sequence Number | C |
-| 04 | Leaky Bucket | Network Congestion Control | C |
-| 05 | Distance Vector Routing | Shortest Path Calculation | C |
-| 06 | RSA Algorithm | Encryption and Decryption | C |
-| 07 | TCP Client-Server | TCP Socket Communication | C |
-| 08 | UDP Client-Server | UDP Socket Communication | C |
-| 09 | Telnet Client-Server | Interactive TCP Communication | C |
-| 10 | Bluetooth Communication | Bluetooth RFCOMM Server | C |
-| 11 | Network Simulation | Four-Node UDP/CBR Simulation | NS-2 |
-| 12 | Star Topology | Seven-Node TCP/UDP Simulation | NS-2 |
+| # | Program | Description | Technology | File |
+|---|---|---|---|---|
+| 01 | CRC | Cyclic Redundancy Check | C | [`src/crc.c`](src/crc.c) |
+| 02 | Hamming Code | Error Detection and Correction | C | [`src/hamming.c`](src/hamming.c) |
+| 03 | Frame Sorting | Frame Sorting by Sequence Number | C | [`src/frameSorting.c`](src/frameSorting.c) |
+| 04 | Leaky Bucket | Network Congestion Control | C | [`src/leakyBucket.c`](src/leakyBucket.c) |
+| 05 | Distance Vector Routing | Shortest Path Calculation | C | [`src/routing.c`](src/routing.c) |
+| 06 | RSA Algorithm | Encryption and Decryption | C | [`src/rsa.c`](src/rsa.c) |
+| 07 | TCP Client-Server | TCP Socket Communication | C | [`src/tcpClientServer.c`](src/tcpClientServer.c) |
+| 08 | UDP Client-Server | UDP Socket Communication | C | [`src/udpClientServer.c`](src/udpClientServer.c) |
+| 09 | Telnet Client-Server | Interactive TCP Communication | C | [`src/telnetClientServer.c`](src/telnetClientServer.c) |
+| 10 | Bluetooth Communication | Bluetooth RFCOMM Server | C | [`src/bluetooth.c`](src/bluetooth.c) |
+| 11 | Network Simulation | Four-Node UDP/CBR Simulation | NS-2 | [`src/networkSimulator.tcl`](src/networkSimulator.tcl) |
+| 12 | Star Topology | Seven-Node TCP/UDP Simulation | NS-2 | [`src/starTopology.tcl`](src/starTopology.tcl) |
+
+---
+
+## 📁 Repository Structure
+
+```text
+data-communication-network-lab/
+├── .github/                      # Issue & Pull Request templates
+├── src/                          # All C programs and NS-2 simulation scripts
+│   ├── bluetooth.c
+│   ├── crc.c
+│   ├── frameSorting.c
+│   ├── hamming.c
+│   ├── leakyBucket.c
+│   ├── networkSimulator.tcl
+│   ├── routing.c
+│   ├── rsa.c
+│   ├── starTopology.tcl
+│   ├── tcpClientServer.c
+│   ├── telnetClientServer.c
+│   └── udpClientServer.c
+├── .gitignore
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+└── SECURITY.md
+```
 
 ---
 
@@ -121,8 +153,15 @@ sudo apt install build-essential
 For example, to run the CRC program:
 
 ```bash
-gcc crc.c -o crc
+gcc src/crc.c -o crc
 ./crc
+```
+
+Or compile all standalone C programs at once using the included `Makefile`:
+
+```bash
+make all
+./bin/crc
 ```
 
 That's it! You're ready to explore the practical programs. 🎉
@@ -138,7 +177,7 @@ Below are the compilation and execution commands for each practical.
 **Concept:** Error detection technique used to identify changes in transmitted data.
 
 ```bash
-gcc crc.c -o crc
+gcc src/crc.c -o crc
 ./crc
 ```
 
@@ -163,7 +202,7 @@ Error detected in received data!
 **Concept:** Detects and corrects single-bit errors using Hamming (7,4) code.
 
 ```bash
-gcc hamming.c -o hamming
+gcc src/hamming.c -o hamming
 ./hamming
 ```
 
@@ -189,7 +228,7 @@ Corrected Codeword: 0110011
 **Concept:** Generates sequence numbers for message frames and sorts them using Bubble Sort.
 
 ```bash
-gcc frameSorting.c -o frameSorting
+gcc src/frameSorting.c -o frameSorting
 ./frameSorting
 ```
 
@@ -221,7 +260,7 @@ After sorting:
 **Concept:** Demonstrates a traffic shaping and congestion control technique.
 
 ```bash
-gcc leakyBucket.c -o leakyBucket
+gcc src/leakyBucket.c -o leakyBucket
 ./leakyBucket
 ```
 
@@ -248,7 +287,7 @@ insert0010
 **Concept:** Calculates routing tables and shortest paths using Distance Vector / Bellman-Ford updates.
 
 ```bash
-gcc routing.c -o routing
+gcc src/routing.c -o routing
 ./routing
 ```
 
@@ -303,7 +342,7 @@ Total Distance / Cost: 5
 **Concept:** Demonstrates public-key cryptography through RSA key generation, encryption, and decryption.
 
 ```bash
-gcc rsa.c -o rsa -lm
+gcc src/rsa.c -o rsa -lm
 ./rsa
 ```
 
@@ -352,7 +391,7 @@ hello
 
 **Concept:** Demonstrates reliable communication between a TCP client and server using sockets.
 
-First, separate the client and server sections in `tcpClientServer.c` into:
+First, separate the client and server sections in `src/tcpClientServer.c` into:
 
 - `tcp_server.c`
 - `tcp_client.c`
@@ -395,7 +434,7 @@ server: hello from server
 
 **Concept:** Demonstrates connectionless communication using UDP sockets.
 
-Separate `udpClientServer.c` into:
+Separate `src/udpClientServer.c` into:
 
 - `udp_server.c`
 - `udp_client.c`
@@ -434,7 +473,7 @@ Hello Client
 
 **Concept:** Demonstrates interactive message exchange between a client and server using TCP sockets.
 
-Separate `telnetClientServer.c` into:
+Separate `src/telnetClientServer.c` into:
 
 - `telnet_server.c`
 - `telnet_client.c`
@@ -500,7 +539,7 @@ sudo apt install libbluetooth-dev
 Compile:
 
 ```bash
-gcc bluetooth.c -o bluetooth -lbluetooth
+gcc src/bluetooth.c -o bluetooth -lbluetooth
 ```
 
 Enable device discoverability:
@@ -553,7 +592,7 @@ sudo apt install ns2 nam
 Run the simulation:
 
 ```bash
-ns networkSimulator.tcl
+ns src/networkSimulator.tcl
 ```
 
 **Expected Output:**
@@ -590,7 +629,7 @@ out.nam
 Run:
 
 ```bash
-ns starTopology.tcl
+ns src/starTopology.tcl
 ```
 
 **Expected Output:**
@@ -665,9 +704,9 @@ For TCP, UDP, and Telnet practicals:
 
 Some original practical implementations contain code-level issues that may affect their output:
 
-- `crc.c`: Contains an indexing typo in the CRC calculation.
-- `leakyBucket.c`: Contains array indexing and packet calculation issues.
-- `tcpClientServer.c`: The client IP address contains a typo; use `127.0.0.1`.
+- `src/crc.c`: Contains an indexing typo in the CRC calculation.
+- `src/leakyBucket.c`: Contains array indexing and packet calculation issues.
+- `src/tcpClientServer.c`: The client IP address contains a typo; use `127.0.0.1`.
 
 These issues are documented so learners can understand and troubleshoot the original implementations.
 
@@ -708,7 +747,7 @@ sudo apt install ns2 nam
 
 Contributions are always welcome! ❤️
 
-If you find a bug, have an improvement, or want to add another networking practical, feel free to contribute.
+If you find a bug, have an improvement, or want to add another networking practical, please read our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before getting started.
 
 ### How to Contribute
 
@@ -718,9 +757,15 @@ If you find a bug, have an improvement, or want to add another networking practi
 4. Test your program.
 5. Submit a Pull Request.
 
-You can also open an issue to report bugs or suggest new practical programs.
+You can also open an issue to report bugs or suggest new practical programs. For security issues, please see our [Security Policy](SECURITY.md).
 
 Let's make networking easier to understand for everyone!
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 

@@ -1,427 +1,454 @@
-# DCN (Data Communication Network) Lab Programs
+# 🌐 Data Communication and Networking Lab Programs
 
-This repository contains C programs and NS-2 Tcl simulation scripts for the **Data Communication Network (DCN)** subject.
+<p align="center">
+  <img src="https://img.shields.io/badge/Subject-Computer%20Networks-blue?style=for-the-badge" alt="Computer Networks"/>
+  <img src="https://img.shields.io/badge/Language-C-blue?style=for-the-badge&logo=c" alt="C Programming"/>
+  <img src="https://img.shields.io/badge/Simulation-NS--2-green?style=for-the-badge" alt="NS-2"/>
+  <img src="https://img.shields.io/badge/Level-Beginner%20Friendly-orange?style=for-the-badge" alt="Beginner Friendly"/>
+</p>
 
-> **Important Rule for Client–Server Programs**
->
-> Whenever a topic has both a **Server** and a **Client** (`tcpClientServer.c`, `udpClientServer.c`, `telnetClientServer.c`), **always run the Server first** in one terminal, and **then run the Client** in a second terminal.
->
-> Also note that `tcpClientServer.c`, `udpClientServer.c`, and `telnetClientServer.c` each contain **both** the Server and Client `main()` functions inside a single file. Split each into two separate `.c` files before compiling.
-
----
-
-## Program Index
-
-| # | File | Topic | Tool / Compiler |
-|---|------|-------|-----------------|
-| 1 | [crc.c](crc.c) | Cyclic Redundancy Check (CRC) | `gcc` / `clang` |
-| 2 | [hamming.c](hamming.c) | Hamming (7,4) Error Detection & Correction | `gcc` / `clang` |
-| 3 | [frameSorting.c](frameSorting.c) | Frame Sorting by Sequence Number | `gcc` / `clang` |
-| 4 | [leakyBucket.c](leakyBucket.c) | Leaky Bucket Congestion Control | `gcc` / `clang` |
-| 5 | [routing.c](routing.c) | Distance Vector Routing (Shortest Path) | `gcc` / `clang` |
-| 6 | [rsa.c](rsa.c) | RSA Key Generation, Encryption & Decryption | `gcc` / `clang` (`-lm`) |
-| 7 | [tcpClientServer.c](tcpClientServer.c) | TCP Socket Client–Server | `gcc` / `clang` |
-| 8 | [udpClientServer.c](udpClientServer.c) | UDP Socket Client–Server | `gcc` / `clang` |
-| 9 | [telnetClientServer.c](telnetClientServer.c) | Telnet-style Interactive TCP Client–Server | `gcc` / `clang` |
-| 10 | [bluetooth.c](bluetooth.c) | Bluetooth RFCOMM Server (Linux / Ubuntu) | `gcc` (`-lbluetooth`) |
-| 11 | [networkSimulator.tcl](networkSimulator.tcl) | NS-2 Network Simulation (4 nodes, UDP/CBR) | `ns` (NS-2) & `nam` |
-| 12 | [starTopology.tcl](starTopology.tcl) | NS-2 Star Topology Simulation (7 nodes, UDP & TCP) | `ns` (NS-2) & `nam` |
+<p align="center">
+  <b>Learn networking concepts through practical implementation and simulation.</b>
+  <br/>
+  A beginner-friendly collection of Data Communication and Networking (DCN) laboratory programs using C programming and NS-2.
+</p>
 
 ---
 
-## 1. `crc.c` — Cyclic Redundancy Check
+## 👋 About This Repository
 
-**Compile & Run:**
+Welcome! 👨‍💻
+
+This repository is a collection of **Data Communication and Networking (DCN) lab programs** designed to help students understand fundamental networking concepts through practical implementation.
+
+Instead of learning everything theoretically, you can explore how networking algorithms work, execute C programs, experiment with client-server communication, and visualize network simulations using NS-2.
+
+Whether you are preparing for your university practical examinations, completing laboratory assignments, or strengthening your computer networking fundamentals, this repository can be a useful learning resource.
+
+### 🎯 What You'll Learn
+
+- Error Detection and Correction Techniques
+- Network Congestion Control Algorithms
+- Routing Algorithms and Shortest Paths
+- TCP and UDP Socket Programming
+- Client-Server Communication
+- RSA Encryption and Decryption
+- Bluetooth Communication
+- Network Topologies and Simulations
+
+---
+
+## 📚 Table of Contents
+
+- [Programs Included](#-programs-included)
+- [Technologies Used](#-technologies-used)
+- [Getting Started](#-getting-started)
+- [Program Details](#-program-details-and-execution)
+- [Important Notes](#-important-notes)
+- [Troubleshooting](#-troubleshooting)
+- [Contributing](#-contributing)
+- [Support](#-support)
+
+---
+
+## 📋 Programs Included
+
+This repository currently contains **12 practical programs** covering different areas of computer networking.
+
+| # | Program | Description | Technology |
+|---|---|---|---|
+| 01 | CRC | Cyclic Redundancy Check | C |
+| 02 | Hamming Code | Error Detection and Correction | C |
+| 03 | Frame Sorting | Frame Sorting by Sequence Number | C |
+| 04 | Leaky Bucket | Network Congestion Control | C |
+| 05 | Distance Vector Routing | Shortest Path Calculation | C |
+| 06 | RSA Algorithm | Encryption and Decryption | C |
+| 07 | TCP Client-Server | TCP Socket Communication | C |
+| 08 | UDP Client-Server | UDP Socket Communication | C |
+| 09 | Telnet Client-Server | Interactive TCP Communication | C |
+| 10 | Bluetooth Communication | Bluetooth RFCOMM Server | C |
+| 11 | Network Simulation | Four-Node UDP/CBR Simulation | NS-2 |
+| 12 | Star Topology | Seven-Node TCP/UDP Simulation | NS-2 |
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| C Programming | Networking algorithms and socket programming |
+| GCC / Clang | Compiling C programs |
+| NS-2 | Network simulation |
+| NAM | Network Animator |
+| Linux / Ubuntu | Running Bluetooth and NS-2 programs |
+| Git & GitHub | Version control and source code hosting |
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to download and run the programs on your computer.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ItsHardikSoni/data-communication-network-lab.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd data-communication-network-lab
+```
+
+### 3. Check Your Compiler
+
+Make sure GCC is installed:
+
+```bash
+gcc --version
+```
+
+If GCC is not installed on Ubuntu:
+
+```bash
+sudo apt update
+sudo apt install build-essential
+```
+
+### 4. Compile and Execute a Program
+
+For example, to run the CRC program:
+
 ```bash
 gcc crc.c -o crc
 ./crc
 ```
 
-**Sample Input:**
-```text
-Enter Dataword (binary): 100100
-Enter Generator Polynomial(binary): 1101
-```
-
-**Output (with current code):**
-```text
-CRC Remainder: 100
-Transmitted Data (Dataword + CRC): 100100100
-Remainder after checking at receiver : 100 
-Error detected in received data! 
-```
-
-> **Note:** Line 30 currently has `temp[i] = temp[i=1];` (a typo for `temp[i] = temp[i+1];`). Fixing that typo yields remainder `001` / `000` depending on the bit shift so valid data passes the receiver check.
+That's it! You're ready to explore the practical programs. 🎉
 
 ---
 
-## 2. `hamming.c` — Hamming (7,4) Code
+## 💻 Program Details and Execution
 
-**Compile & Run:**
+Below are the compilation and execution commands for each practical.
+
+### 1. CRC – Cyclic Redundancy Check
+
+**Concept:** Error detection technique used to identify changes in transmitted data.
+
+```bash
+gcc crc.c -o crc
+./crc
+```
+
+### 2. Hamming Code – Error Detection and Correction
+
+**Concept:** Detects and corrects single-bit errors using Hamming (7,4) code.
+
 ```bash
 gcc hamming.c -o hamming
 ./hamming
 ```
 
-**Sample Input:**
-```text
-Enter 4 data bits (0 or 1) one by one: 
-1 0 1 1
+### 3. Frame Sorting
 
-Enter the received 7- bit hamming code (introduce an error if desired):
-0 1 1 0 0 1 0
-```
+**Concept:** Generates sequence numbers for message frames and sorts them using Bubble Sort.
 
-**Output:**
-```text
-Encoded Hamming code: 0110011
-
-Error detected at position: 7
-Corrected Codeword: 0110011
-```
-*(If no error bit is introduced, it prints `No error detected in transmission.`)*
-
----
-
-## 3. `frameSorting.c` — Frame Sorting
-
-Generates random sequence numbers for each message frame and sorts them using Bubble Sort.
-
-**Compile & Run:**
 ```bash
 gcc frameSorting.c -o frameSorting
 ./frameSorting
 ```
 
-**Sample Input:**
-```text
-Enter the number of frames: 3
-Enter message: hello
-Enter message: world
-Enter message: network
-```
+### 4. Leaky Bucket Algorithm
 
-**Output (sequence numbers & timestamps are randomly generated):**
-```text
-Before sorting :
-7	 hello	282475264.000000
-73	 world	984943680.000000
-30	 network	470211264.000000
-After sorting: 
-7	 hello	 282475264.000000
-30	 network	 470211264.000000
-73	 world	 984943680.000000
-```
+**Concept:** Demonstrates a traffic shaping and congestion control technique.
 
----
-
-## 4. `leakyBucket.c` — Leaky Bucket Algorithm
-
-**Compile & Run:**
 ```bash
 gcc leakyBucket.c -o leakyBucket
 ./leakyBucket
 ```
 
-**Sample Input:**
-```text
-Enter the size of the bucket: 10
-Enter the outrate of the bucket: 3
-Enter the time interval of leak: 2
-Enter the number of packets: 2
-Enter the time and size of packet1: 1 4
-Enter the time and size of packet2: 2 5
-```
+### 5. Distance Vector Routing
 
-**Output (with current code):**
-```text
-oper time filled free-space
-insert0010
-```
+**Concept:** Calculates routing tables and shortest paths using Distance Vector / Bellman-Ford updates.
 
-> **Note:** In the current file, packets are stored starting at index `1` (`s[1..np]`), while the loop starts at `i = 0` (`s[0]`, which is `0, 0`), and line 44 has `filled[j] = filled[j-1] = s[i].ps;` instead of `+`, causing the loop to stop after `insert0010`.
-
----
-
-## 5. `routing.c` — Distance Vector Routing
-
-Computes routing tables and the shortest path between two nodes using Bellman–Ford / Distance Vector updates. Use `999` for unreachable links.
-
-**Compile & Run:**
 ```bash
 gcc routing.c -o routing
 ./routing
 ```
 
-**Sample Input:**
-```text
-Enter the number of nodes: 3
-Enter the cost matrix:
-0 2 999
-2 0 3
-999 3 0
-Enter initial(source) Node(1 to 3): 1
-Enter Destination Node(1 to 3): 3
-```
+**Note:** Use `999` to represent unreachable links in the cost matrix.
 
-**Output:**
-```text
- state value for route 1 is 
-	
- node 1 vai 1 Distance: 0
-	
- node 2 vai 2 Distance: 2
-	
- node 3 vai 2 Distance: 5
+### 6. RSA Encryption and Decryption
 
- state value for route 2 is 
-	
- node 1 vai 1 Distance: 2
-	
- node 2 vai 2 Distance: 0
-	
- node 3 vai 3 Distance: 3
+**Concept:** Demonstrates public-key cryptography through RSA key generation, encryption, and decryption.
 
- state value for route 3 is 
-	
- node 1 vai 2 Distance: 5
-	
- node 2 vai 2 Distance: 3
-	
- node 3 vai 3 Distance: 0
-
--------------------------------------
-=============SHORTEST PATH================
- Shortest path  from node 1 to node 3.
-1->2->3Total Distance /cost:5
-```
-
----
-
-## 6. `rsa.c` — RSA Encryption & Decryption
-
-Requires linking the math library (`-lm`). Use prime numbers whose product `p * q > 26` and a lowercase-letter message.
-
-**Compile & Run:**
 ```bash
 gcc rsa.c -o rsa -lm
 ./rsa
 ```
 
-**Sample Input:**
-```text
-Enter first prime number 
-7
+**Note:** Use prime numbers whose product is greater than 26 and a lowercase-letter message, as expected by the current implementation.
 
-Enter another prime number 
-11
+### 7. TCP Client-Server Communication
 
-Enter message 
-hello
-```
+**Concept:** Demonstrates reliable communication between a TCP client and server using sockets.
 
-**Output:**
-```text
- Possible Value of E and D are 
+First, separate the client and server sections in `tcpClientServer.c` into:
 
- 13 	 37
- 17 	 53
- 19 	 19
- 23 	 47
- 29 	 29
- 31 	 31
- 37 	 13
- 41 	 41
- 43 	 7
- 47 	 23
- 53 	 17
- 59 	 59
- The encrypted message is 
-<encrypted bytes>
- The decrypted message is 
-hello
-```
+- `tcp_server.c`
+- `tcp_client.c`
 
----
+Compile both programs:
 
-## 7. `tcpClientServer.c` — TCP Client–Server
-
-This file contains **two `main()` functions**:
-- Lines `1–33`: **TCP Client**
-- Lines `35–74`: **TCP Server**
-
-> **Important Fix Before Running:** On line 18 in the TCP Client section, change `inet_addr("1227.0.0.1")` to `inet_addr("127.0.0.1")`.
-
-**Step 1 — Split into two files and compile:**
-- Save lines `35–74` into `tcp_server.c` and lines `1–33` (with `127.0.0.1`) into `tcp_client.c`.
 ```bash
 gcc tcp_server.c -o tcp_server
 gcc tcp_client.c -o tcp_client
 ```
 
-**Step 2 — Run Server FIRST (Terminal 1):**
+**Terminal 1 – Start the Server:**
+
 ```bash
 ./tcp_server
 ```
-Server output:
-```text
-server waiting for client.... 
-client connected. 
-client: hello from client
-```
 
-**Step 3 — Run Client SECOND (Terminal 2):**
+**Terminal 2 – Start the Client:**
+
 ```bash
 ./tcp_client
 ```
-Client output:
-```text
-connected to server.
-client: hello from client
-server: hello from server
-```
 
----
+### 8. UDP Client-Server Communication
 
-## 8. `udpClientServer.c` — UDP Client–Server
+**Concept:** Demonstrates connectionless communication using UDP sockets.
 
-This file contains **two `main()` functions**:
-- Lines `1–34`: **UDP Server**
-- Lines `36–77`: **UDP Client**
+Separate `udpClientServer.c` into:
 
-**Step 1 — Split into two files and compile:**
-- Save lines `1–34` into `udp_server.c` and lines `36–77` into `udp_client.c`.
+- `udp_server.c`
+- `udp_client.c`
+
+Compile:
+
 ```bash
 gcc udp_server.c -o udp_server
 gcc udp_client.c -o udp_client
 ```
 
-**Step 2 — Run Server FIRST (Terminal 1):**
+**Terminal 1 – Start the Server:**
+
 ```bash
 ./udp_server
 ```
-Server output:
-```text
-Hello Server
-```
 
-**Step 3 — Run Client SECOND (Terminal 2):**
+**Terminal 2 – Start the Client:**
+
 ```bash
 ./udp_client
 ```
-Client output:
-```text
-Hello Client
-```
 
----
+### 9. Telnet-Style Client-Server Communication
 
-## 9. `telnetClientServer.c` — Telnet-style TCP Client–Server
+**Concept:** Demonstrates interactive message exchange between a client and server using TCP sockets.
 
-This file contains **two `main()` functions**:
-- Lines `1–75`: **Telnet Server**
-- Lines `77–134`: **Telnet Client**
+Separate `telnetClientServer.c` into:
 
-**Step 1 — Split into two files and compile:**
-- Save lines `1–75` into `telnet_server.c` and lines `77–134` into `telnet_client.c`.
+- `telnet_server.c`
+- `telnet_client.c`
+
+Compile:
+
 ```bash
 gcc telnet_server.c -o telnet_server
 gcc telnet_client.c -o telnet_client
 ```
 
-**Step 2 — Run Server FIRST (Terminal 1):**
+**Terminal 1 – Start the Server:**
+
 ```bash
 ./telnet_server
 ```
-Server output (initial, then as client sends messages):
-```text
-TELNET Server is running...
-Waiting for client connection...
-Client connected successfully!
-Client: hello
-Client: exit
-Server connection closed.
-```
 
-**Step 3 — Run Client SECOND (Terminal 2):**
+**Terminal 2 – Start the Client:**
+
 ```bash
 ./telnet_client
 ```
-Interactive Client session:
-```text
-Connected to TELNET Server!
-Type messages (type exit to quit).
 
-Client: hello
-Server: Message received by TELNET server.
+Type `exit` in the client to close the connection.
 
-Client: exit
-Server: Connection closed by server.
+### 10. Bluetooth Communication
 
-TELNET Client disconnected.
-```
+**Concept:** Demonstrates wireless communication using Bluetooth RFCOMM.
 
----
+**Platform:** Linux / Ubuntu with a Bluetooth adapter.
 
-## 10. `bluetooth.c` — Bluetooth RFCOMM Server (Ubuntu)
+Install the required dependency:
 
-This is a **Bluetooth RFCOMM Server** using Linux BlueZ (`libbluetooth`). It must be run on Ubuntu/Linux with a Bluetooth adapter, then connected to by a Bluetooth RFCOMM client.
-
-**Install dependencies, compile & run (Server first):**
 ```bash
 sudo apt update
 sudo apt install libbluetooth-dev
+```
+
+Compile:
+
+```bash
 gcc bluetooth.c -o bluetooth -lbluetooth
+```
+
+Enable device discoverability:
+
+```bash
 sudo hciconfig hci0 piscan
+```
+
+Run:
+
+```bash
 ./bluetooth
 ```
 
-**Output (when waiting and after a client connects & sends a message):**
-```text
-Bluetooth wireless server started. waiting for connection on channel 1...
-Make sure your adapter is discoverable (sudo hciconfig hci0 piscan)
-Accepted wireless connection from device: XX:XX:XX:XX:XX:XX
-Received wireless message: <message from client>
-```
-And the server replies to the client with:
-```text
-Message received over wireless link!
-```
+Make sure a compatible Bluetooth RFCOMM client is available to connect to the server.
 
----
+### 11. Network Simulation Using NS-2
 
-## 11. `networkSimulator.tcl` — NS-2 Simulation (Ubuntu)
+**Concept:** Simulates a four-node network using UDP and Constant Bit Rate (CBR) traffic.
 
-4-node network (`n0`, `n1`, `n2`, `n3`) sending UDP/CBR traffic from `n0` to `n3`.
+Install NS-2 and NAM on Ubuntu:
 
-**Install NS-2 & NAM (once on Ubuntu):**
 ```bash
 sudo apt update
 sudo apt install ns2 nam
 ```
 
-**Run:**
+Run the simulation:
+
 ```bash
 ns networkSimulator.tcl
 ```
 
-**Output:**
-- Generates `out.tr` (packet trace log) and `out.nam` (animation file).
-- Launches the **NAM** GUI window showing packet flow from `0.5s` to `5.0s` (click **Play** in NAM).
-- *(If running without a GUI or without `nam`, comment out `# exec nam out.nam &` on line 15 and inspect `cat out.tr`.)*
+**Expected Output:**
 
----
+- Generates `out.tr` packet trace file.
+- Generates `out.nam` animation file.
+- Opens NAM to visualize packet transmission.
 
-## 12. `starTopology.tcl` — NS-2 Star Topology Simulation (Ubuntu)
+### 12. Star Topology Simulation Using NS-2
 
-7-node star topology (`n(0)` at the center connected to `n(1)`–`n(6)`) with UDP/CBR traffic (`n(0)` -> `n(2)`, red) and TCP/FTP traffic (`n(3)` -> `n(5)`, blue).
+**Concept:** Demonstrates a seven-node star topology with UDP/CBR and TCP/FTP traffic.
 
-**Run:**
+Run:
+
 ```bash
 ns starTopology.tcl
 ```
 
-**Output:**
-- Generates `out.tr` (packet trace log) and `out.nam` (animation file).
-- Launches the **NAM** GUI window showing the star topology with red (UDP) and blue (TCP) packet flows from `0.3s` to `2.0s` (click **Play** in NAM).
-- *(If running without a GUI or without `nam`, comment out `# exec nam out.nam &` on line 13 and inspect `cat out.tr`.)*
+**Expected Output:**
+
+- Creates a seven-node star topology.
+- Simulates UDP and TCP traffic.
+- Generates `out.tr` and `out.nam`.
+- Visualizes packet transmission using NAM.
+
+---
+
+## ⚠️ Important Notes
+
+Please read these points before executing the programs.
+
+### Client-Server Programs
+
+For TCP, UDP, and Telnet practicals:
+
+1. Each original source file contains both Client and Server `main()` functions.
+2. Split the source code into separate client and server files before compilation.
+3. Always start the server first.
+4. Run the client in a second terminal.
+
+### Platform Compatibility
+
+| Program | Platform |
+|---|---|
+| Basic C Programs | macOS / Linux / Windows with GCC |
+| TCP / UDP Sockets | Unix-like systems or compatible environments |
+| Bluetooth RFCOMM | Linux / Ubuntu |
+| NS-2 Simulations | Linux / Ubuntu with NS-2 and NAM |
+
+**Important:** Some programs may require minor code adjustments depending on your operating system and compiler.
+
+### Known Code Issues
+
+Some original practical implementations contain code-level issues that may affect their output:
+
+- `crc.c`: Contains an indexing typo in the CRC calculation.
+- `leakyBucket.c`: Contains array indexing and packet calculation issues.
+- `tcpClientServer.c`: The client IP address contains a typo; use `127.0.0.1`.
+
+These issues are documented so learners can understand and troubleshoot the original implementations.
+
+---
+
+## 🔧 Troubleshooting
+
+**Problem: `gcc: command not found`**
+
+Install GCC:
+
+```bash
+sudo apt install build-essential
+```
+
+**Problem: `Address already in use`**
+
+Check whether another server is already using the required port and stop it if appropriate.
+
+**Problem: Client cannot connect to the server**
+
+- Make sure the server is running.
+- Check the IP address and port.
+- Start the server before the client.
+- Verify firewall settings.
+
+**Problem: `ns: command not found`**
+
+Install NS-2:
+
+```bash
+sudo apt install ns2 nam
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are always welcome! ❤️
+
+If you find a bug, have an improvement, or want to add another networking practical, feel free to contribute.
+
+### How to Contribute
+
+1. Fork this repository.
+2. Create a new branch.
+3. Make your changes.
+4. Test your program.
+5. Submit a Pull Request.
+
+You can also open an issue to report bugs or suggest new practical programs.
+
+Let's make networking easier to understand for everyone!
+
+---
+
+## ⭐ Support
+
+If this repository helps you with your networking practicals or learning journey, consider giving it a **Star ⭐** on GitHub.
+
+Your support motivates further improvements and helps other students discover this resource.
+
+---
+
+<p align="center">
+  <b>Made with ❤️ for students and developers.</b>
+  <br/>
+  Happy Learning & Happy Coding! 🚀
+</p>

@@ -142,6 +142,22 @@ gcc crc.c -o crc
 ./crc
 ```
 
+**Sample Input:**
+```text
+Enter Dataword (binary): 100100
+Enter Generator Polynomial(binary): 1101
+```
+
+**Sample Output (current implementation):**
+```text
+CRC Remainder: 100
+Transmitted Data (Dataword + CRC): 100100100
+Remainder after checking at receiver : 100
+Error detected in received data!
+```
+
+> Note: The current implementation contains an indexing issue. The output may change after fixing the CRC calculation.
+
 ### 2. Hamming Code – Error Detection and Correction
 
 **Concept:** Detects and corrects single-bit errors using Hamming (7,4) code.
@@ -149,6 +165,23 @@ gcc crc.c -o crc
 ```bash
 gcc hamming.c -o hamming
 ./hamming
+```
+
+**Sample Input:**
+```text
+Enter 4 data bits (0 or 1) one by one:
+1 0 1 1
+
+Enter the received 7- bit hamming code (introduce an error if desired):
+0 1 1 0 0 1 0
+```
+
+**Sample Output:**
+```text
+Encoded Hamming code: 0110011
+
+Error detected at position: 7
+Corrected Codeword: 0110011
 ```
 
 ### 3. Frame Sorting
@@ -160,6 +193,29 @@ gcc frameSorting.c -o frameSorting
 ./frameSorting
 ```
 
+**Sample Input:**
+```text
+Enter the number of frames: 3
+Enter message: hello
+Enter message: world
+Enter message: network
+```
+
+**Sample Output (example):**
+```text
+Before sorting:
+7    hello    282475264.000000
+73   world    984943680.000000
+30   network  470211264.000000
+
+After sorting:
+7    hello    282475264.000000
+30   network  470211264.000000
+73   world    984943680.000000
+```
+
+> Note: Sequence numbers and timestamps are randomly generated, so your output will be different.
+
 ### 4. Leaky Bucket Algorithm
 
 **Concept:** Demonstrates a traffic shaping and congestion control technique.
@@ -168,6 +224,24 @@ gcc frameSorting.c -o frameSorting
 gcc leakyBucket.c -o leakyBucket
 ./leakyBucket
 ```
+
+**Sample Input:**
+```text
+Enter the size of the bucket: 10
+Enter the outrate of the bucket: 3
+Enter the time interval of leak: 2
+Enter the number of packets: 2
+Enter the time and size of packet1: 1 4
+Enter the time and size of packet2: 2 5
+```
+
+**Current Implementation Output:**
+```text
+oper time filled free-space
+insert0010
+```
+
+> Note: The current implementation has array indexing and packet calculation issues. The complete expected packet transmission table will require fixing the code.
 
 ### 5. Distance Vector Routing
 
@@ -180,6 +254,50 @@ gcc routing.c -o routing
 
 **Note:** Use `999` to represent unreachable links in the cost matrix.
 
+**Sample Input:**
+```text
+Enter the number of nodes: 3
+
+Enter the cost matrix:
+0 2 999
+2 0 3
+999 3 0
+
+Enter initial(source) Node(1 to 3): 1
+Enter Destination Node(1 to 3): 3
+```
+
+**Sample Output:**
+```text
+State value for route 1 is
+
+Node 1 via 1 Distance: 0
+Node 2 via 2 Distance: 2
+Node 3 via 2 Distance: 5
+
+State value for route 2 is
+
+Node 1 via 1 Distance: 2
+Node 2 via 2 Distance: 0
+Node 3 via 3 Distance: 3
+
+State value for route 3 is
+
+Node 1 via 2 Distance: 5
+Node 2 via 2 Distance: 3
+Node 3 via 3 Distance: 0
+
+=====================================
+             SHORTEST PATH
+=====================================
+
+Shortest path from node 1 to node 3:
+
+1 -> 2 -> 3
+
+Total Distance / Cost: 5
+```
+
 ### 6. RSA Encryption and Decryption
 
 **Concept:** Demonstrates public-key cryptography through RSA key generation, encryption, and decryption.
@@ -190,6 +308,45 @@ gcc rsa.c -o rsa -lm
 ```
 
 **Note:** Use prime numbers whose product is greater than 26 and a lowercase-letter message, as expected by the current implementation.
+
+**Sample Input:**
+```text
+Enter first prime number:
+7
+
+Enter another prime number:
+11
+
+Enter message:
+hello
+```
+
+**Sample Output (illustrative):**
+```text
+Possible Value of E and D are
+
+13    37
+17    53
+19    19
+23    47
+29    29
+31    31
+37    13
+41    41
+43    7
+47    23
+53    17
+59    59
+
+The encrypted message is:
+�zll�
+
+The decrypted message is:
+hello
+```
+
+> Note: Encrypted values depend on the implementation and selected RSA keys.
+
 
 ### 7. TCP Client-Server Communication
 
@@ -206,6 +363,7 @@ Compile both programs:
 gcc tcp_server.c -o tcp_server
 gcc tcp_client.c -o tcp_client
 ```
+**Start the server first.**
 
 **Terminal 1 – Start the Server:**
 
@@ -213,10 +371,24 @@ gcc tcp_client.c -o tcp_client
 ./tcp_server
 ```
 
+**Terminal 1 – Server Output:**
+```text
+server waiting for client....
+client connected.
+client: hello from client
+```
+
 **Terminal 2 – Start the Client:**
 
 ```bash
 ./tcp_client
+```
+
+**Terminal 2 – Client Output:**
+```text
+connected to server.
+client: hello from client
+server: hello from server
 ```
 
 ### 8. UDP Client-Server Communication
@@ -234,6 +406,7 @@ Compile:
 gcc udp_server.c -o udp_server
 gcc udp_client.c -o udp_client
 ```
+**Start the server first.**
 
 **Terminal 1 – Start the Server:**
 
@@ -241,10 +414,20 @@ gcc udp_client.c -o udp_client
 ./udp_server
 ```
 
+**Terminal 1 – Server Output:**
+```text
+Hello Server
+```
+
 **Terminal 2 – Start the Client:**
 
 ```bash
 ./udp_client
+```
+
+**Terminal 2 – Client Output:**
+```text
+Hello Client
 ```
 
 ### 9. Telnet-Style Client-Server Communication
@@ -269,10 +452,34 @@ gcc telnet_client.c -o telnet_client
 ./telnet_server
 ```
 
+**Terminal 1 – Server Output:**
+```text
+TELNET Server is running...
+Waiting for client connection...
+Client connected successfully!
+Client: hello
+Client: exit
+Server connection closed.
+```
+
 **Terminal 2 – Start the Client:**
 
 ```bash
 ./telnet_client
+```
+
+**Terminal 2 – Client Output:**
+```text
+Connected to TELNET Server!
+Type messages (type exit to quit).
+
+Client: hello
+Server: Message received by TELNET server.
+
+Client: exit
+Server: Connection closed by server.
+
+TELNET Client disconnected.
 ```
 
 Type `exit` in the client to close the connection.
@@ -310,6 +517,28 @@ Run:
 
 Make sure a compatible Bluetooth RFCOMM client is available to connect to the server.
 
+**Server Output:**
+```text
+Bluetooth wireless server started.
+waiting for connection on channel 1...
+
+Make sure your adapter is discoverable
+(sudo hciconfig hci0 piscan)
+
+Accepted wireless connection from device:
+XX:XX:XX:XX:XX:XX
+
+Received wireless message:
+<message from client>
+```
+
+**Server Response:**
+```text
+Message received over wireless link!
+```
+
+> Note: The output appears after a compatible Bluetooth client connects and sends a message.
+
 ### 11. Network Simulation Using NS-2
 
 **Concept:** Simulates a four-node network using UDP and Constant Bit Rate (CBR) traffic.
@@ -333,6 +562,27 @@ ns networkSimulator.tcl
 - Generates `out.nam` animation file.
 - Opens NAM to visualize packet transmission.
 
+**Expected Results:**
+```text
+Generated simulation files:
+
+out.tr
+out.nam
+```
+
+**Visualization:**
+
+- A network containing four nodes: n0, n1, n2 and n3.
+- UDP/CBR packet transmission from n0 to n3.
+- Packet movement displayed in the NAM (Network Animator) window.
+
+**Generated Files:**
+
+| File | Purpose |
+|---|---|
+| `out.tr` | Stores packet transmission and network trace information |
+| `out.nam` | Stores network animation information |
+
 ### 12. Star Topology Simulation Using NS-2
 
 **Concept:** Demonstrates a seven-node star topology with UDP/CBR and TCP/FTP traffic.
@@ -350,11 +600,46 @@ ns starTopology.tcl
 - Generates `out.tr` and `out.nam`.
 - Visualizes packet transmission using NAM.
 
+**Expected Results:**
+```text
+Generated simulation files:
+
+out.tr
+out.nam
+```
+
+**Visualization:**
+
+- A seven-node star topology.
+- One central node connected to six surrounding nodes.
+- UDP/CBR traffic from n0 to n2.
+- TCP/FTP traffic from n3 to n5.
+- Packet transmission visualized using NAM.
+
+**Generated Files:**
+
+| File | Purpose |
+|---|---|
+| `out.tr` | Stores packet transmission and network trace information |
+| `out.nam` | Stores the star topology animation information |
+
 ---
 
 ## ⚠️ Important Notes
 
 Please read these points before executing the programs.
+
+## 💡 Understanding the Outputs
+
+When executing these practicals, remember:
+
+- **Sample Input:** The values entered by the user.
+- **Sample Output:** The result displayed by the program.
+- **Random Output:** Results may change every time the program executes.
+- **Simulation Output:** Generated trace files and visual network animations.
+- **Client-Server Output:** Results are displayed separately in the server and client terminals.
+
+**Tip:** Run each program yourself and compare your results with the examples above. This is a great way to understand how computer networking concepts work in practice.
 
 ### Client-Server Programs
 

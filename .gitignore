@@ -1,0 +1,40 @@
+# Compiled binaries and build artifacts
+bin/
+build/
+*.o
+*.out
+*.exe
+*.app
+*.dSYM/
+
+# Individual program executables (if compiled in root)
+crc
+hamming
+frameSorting
+leakyBucket
+routing
+rsa
+bluetooth
+tcpServer
+tcpClient
+udpServer
+udpClient
+telnetServer
+telnetClient
+
+# NS-2 trace and animation outputs
+*.tr
+*.nam
+out.tr
+out.nam
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db

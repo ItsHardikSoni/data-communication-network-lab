@@ -6,6 +6,14 @@
   <img src="https://img.shields.io/badge/Simulation-NS--2-green?style=flat" alt="NS-2"/>
   <img src="https://img.shields.io/badge/Level-Beginner%20Friendly-orange?style=flat" alt="Beginner Friendly"/>
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat" alt="MIT License"/>
+  <a href="https://github.com/ItsHardikSoni/data-communication-network-lab/commits/main"><img src="https://img.shields.io/github/last-commit/ItsHardikSoni/data-communication-network-lab?style=flat" alt="Last commit"/></a>
+  <a href="LICENSE-DOCUMENTATION"><img src="https://img.shields.io/badge/Documentation%20License-CC%20BY%204.0-lightgrey?style=flat" alt="Documentation License: CC BY 4.0"/></a>
+  <img src="https://img.shields.io/badge/level-beginner%20friendly-brightgreen?style=flat" alt="Beginner Friendly"/>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-brightgreen.svg" alt="Contributions Welcome"/></a>
+  <img src="https://img.shields.io/github/repo-size/ItsHardikSoni/data-communication-network-lab" alt="GitHub Repo Size"/>
+  <img src="https://img.shields.io/badge/Status-Active-success?style=flat" alt="Status"/>
+  <img src="https://img.shields.io/badge/Purpose-Learning-blue?style=flat" alt="Learning"/>
+  <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat" alt="PRs Welcome"/>
 </p>
 
 <p align="center">
